@@ -3,9 +3,9 @@
 **A Discord bot for automated license verification of Payhip digital products.**
 
 [![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![Discord](https://img.shields.io/badge/Discord-Bot%20Ready-7289DA?logo=discord)](https://discord.com/oauth2/authorize?client_id=1314098590951673927&permissions=268511232&integration_type=0&scope=bot+applications.commands)
+[![Discord](https://img.shields.io/badge/Discord-Bot%20Ready-7289DA?logo=discord)](https://discord.com/oauth2/authorize?client_id=1314098590951673927&permissions=361045773312&integration_type=0&scope=bot+applications.commands)
 
-[Invite to your server](https://discord.com/oauth2/authorize?client_id=1314098590951673927&permissions=268511232&integration_type=0&scope=bot+applications.commands) — [Project page](https://fayelicious.net/)
+[Invite to your server](https://discord.com/oauth2/authorize?client_id=1314098590951673927&permissions=361045773312&integration_type=0&scope=bot+applications.commands) — [Project page](https://fayelicious.net/)
 
 ---
 
@@ -29,6 +29,8 @@ KeyVerify lets Payhip sellers gate Discord roles behind license key verification
 - Persistent verification buttons — survive bot restarts
 - Per-role command permissions — delegate bot management without Discord admin rights
 - Built-in feedback command wired to the developer
+- Support tickets — talk to the developer directly in a private thread in your server
+- Clear error messages instead of silent timeouts; every error is logged for follow-up
 
 ---
 
@@ -46,6 +48,8 @@ KeyVerify lets Payhip sellers gate Discord roles behind license key verification
 | `/remove_user` | Revoke a user's access and remove their verification records. License disabling on Payhip must be done manually from your Payhip dashboard. |
 | `/permissions` | Choose which commands a role may use (server owner only). |
 | `/feedback` | Send feedback or a suggestion to the developer. |
+| `/set_ticket_channel` | Choose the channel where support ticket threads are created. |
+| `/ticket` | Open a support ticket with the developer. |
 | `/help` | Show available commands and support information. |
 
 The server owner can always use every command. Everyone else needs a role that was granted access via `/permissions` — an interactive checklist where the owner picks, per role, exactly which commands it may use. `/permissions` itself is always owner-only.
@@ -91,7 +95,17 @@ LOG_LEVEL=INFO
 python bot.py
 ```
 
-The bot requires the following Discord permissions: Manage Roles, Send Messages, Read Message History.
+The bot requires the following Discord permissions: Manage Roles, View Channels, Send Messages, Embed Links, Read Message History. For support tickets it also needs Create Private Threads and Send Messages in Threads in the ticket channel (Manage Threads lets it lock closed tickets).
+
+---
+
+## Support Tickets
+
+1. Run `/set_ticket_channel` and pick a channel. The bot tells you if it's missing any permissions there.
+2. Run `/ticket`, enter a subject and describe the issue. A private thread is created in that channel and you're added to it.
+3. The developer's replies show up in the thread. Use the **Reply** button under any message to answer, and **Close ticket** once it's resolved.
+
+Ticket access is off by default for everyone except the server owner; grant "Open & manage support tickets" to a role via `/permissions`. A server can have up to 3 open tickets at a time.
 
 ---
 

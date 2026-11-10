@@ -2,6 +2,12 @@ import disnake
 from disnake.ext import commands
 import config
 
+# Bot invite with every permission the bot uses (see readme "Setup" for the list).
+INVITE_URL = (
+    "https://discord.com/oauth2/authorize?client_id=1314098590951673927"
+    "&permissions=361045773312&integration_type=0&scope=bot+applications.commands"
+)
+
 # Help command providing a full overview of KeyVerify's capabilities (server owner only).
 class HelpCommand(commands.Cog):
     def __init__(self, bot):
@@ -88,7 +94,10 @@ class HelpCommand(commands.Cog):
         )
         embed.add_field(
             name="Need support?",
-            value="[Click here to join the support server](https://discord.com/oauth2/authorize?client_id=1314098590951673927&integration_type=0&permissions=268446720&redirect_uri=https%3A%2F%2Fdiscord.com%2Foauth2%2Fauthorize%3Fclient_id%3D1314098590951673927&response_type=code&scope=guilds.join+bot)",
+            value=(
+                "Use `/ticket` to talk to the developer directly.\n"
+                f"[Invite KeyVerify to another server]({INVITE_URL})"
+            ),
             inline=False
         )
         await inter.response.send_message(embed=embed, ephemeral=True, delete_after=config.message_timeout)
