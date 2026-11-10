@@ -1,4 +1,5 @@
 import disnake
+from utils.error_handling import LoggedView
 from disnake.ext import commands
 from utils.database import get_database_pool
 from utils.permissions import is_authorized
@@ -37,7 +38,7 @@ class ListProducts(commands.Cog):
             product_entries.append(f"• **{row['product_name']}** → {role_display}")
 
         # The Paginated View for Listing
-        class ListPaginatorView(disnake.ui.View):
+        class ListPaginatorView(LoggedView):
             def __init__(self, entries):
                 super().__init__(timeout=60)
                 self.entries = entries

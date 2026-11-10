@@ -1,6 +1,7 @@
 import asyncio
 import uuid
 import disnake
+from utils.error_handling import LoggedModal
 from disnake.ext import commands
 import aiohttp
 import os
@@ -15,7 +16,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 
-class ResetKeyModal(disnake.ui.Modal):
+class ResetKeyModal(LoggedModal):
     def __init__(self, product_name: str, product_secret_key: str, payhip_api_key: str):
         self.product_name = product_name
         self.product_secret_key = product_secret_key

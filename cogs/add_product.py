@@ -1,4 +1,5 @@
 import disnake
+from utils.error_handling import LoggedModal, LoggedView
 from disnake.ext import commands
 from utils.encryption import encrypt_data
 from utils.database import get_database_pool
@@ -24,7 +25,7 @@ class AddProduct(commands.Cog):
 
         await inter.response.send_modal(AddProductModal())
 
-class AddProductModal(disnake.ui.Modal):
+class AddProductModal(LoggedModal):
     def __init__(self):
         components = [
             disnake.ui.TextInput(
@@ -70,7 +71,7 @@ class AddProductModal(disnake.ui.Modal):
         view.message = await interaction.original_message()
 
 
-class RoleSelectView(disnake.ui.View):
+class RoleSelectView(LoggedView):
     """
     This view uses the modern RoleSelect component.
     It is searchable and does NOT have the 25-item limit.

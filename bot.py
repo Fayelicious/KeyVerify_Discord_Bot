@@ -10,6 +10,7 @@ from utils.logging_config import setup_logging
 from utils.errors import ConfigurationError, DatabaseError
 from handlers.verification_handler import VerificationButton
 from bot_api import start_bot_api
+from utils.error_handling import register_global_error_handlers
 import config
 
 load_dotenv()
@@ -45,6 +46,9 @@ bot = KeyVerifyBot(
     intents=intents,
     command_sync_flags=command_sync_flags,
 )
+
+# Unhandled errors -> bot.log + an ephemeral reply, instead of raw stderr and a timeout.
+register_global_error_handlers(bot)
 
 # Signals that the database is ready so on_ready doesn't race ahead of on_connect
 _db_ready = asyncio.Event()

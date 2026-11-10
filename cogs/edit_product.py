@@ -1,6 +1,7 @@
 import asyncpg
 import uuid
 import disnake
+from utils.error_handling import LoggedModal, LoggedView
 from disnake.ext import commands
 from utils.database import get_database_pool
 from utils.permissions import is_authorized
@@ -49,7 +50,7 @@ class EditProduct(commands.Cog):
         view.message = await inter.original_message()
 
 
-class ProductPickerView(disnake.ui.View):
+class ProductPickerView(LoggedView):
     def __init__(self, guild: disnake.Guild, options: list):
         super().__init__(timeout=120)
         self.guild = guild
@@ -76,7 +77,7 @@ class ProductPickerView(disnake.ui.View):
                 pass
 
 
-class EditOptionsView(disnake.ui.View):
+class EditOptionsView(LoggedView):
     def __init__(self, guild: disnake.Guild, product_name: str):
         super().__init__(timeout=120)
         self.guild = guild
@@ -149,7 +150,7 @@ class EditOptionsView(disnake.ui.View):
         )
 
 
-class RenameProductModal(disnake.ui.Modal):
+class RenameProductModal(LoggedModal):
     def __init__(self, guild: disnake.Guild, current_name: str):
         self.guild = guild
         self.current_name = current_name

@@ -1,4 +1,5 @@
 import disnake
+from utils.error_handling import LoggedView
 from disnake.ext import commands
 import config
 import logging
@@ -42,7 +43,7 @@ class PermissionSelect(disnake.ui.StringSelect):
         )
 
 
-class PermissionView(disnake.ui.View):
+class PermissionView(LoggedView):
     # Only the owner who opened the menu may interact with it.
     def __init__(self, owner_id: int, role: disnake.Role, current: set):
         super().__init__(timeout=config.message_timeout)

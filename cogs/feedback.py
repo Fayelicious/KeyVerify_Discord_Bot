@@ -1,5 +1,6 @@
 import uuid
 import disnake
+from utils.error_handling import LoggedModal
 from disnake.ext import commands
 import config
 import logging
@@ -9,7 +10,7 @@ from utils.permissions import is_authorized
 logger = logging.getLogger(__name__)
 
 
-class FeedbackModal(disnake.ui.Modal):
+class FeedbackModal(LoggedModal):
     # The form the user fills in: a short subject plus a free-text body.
     def __init__(self):
         components = [

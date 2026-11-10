@@ -1,4 +1,5 @@
 import disnake
+from utils.error_handling import LoggedView
 from disnake.ext import commands
 from utils.database import get_database_pool, fetch_product_names
 from utils.permissions import is_authorized
@@ -21,7 +22,7 @@ class RemoveProduct(commands.Cog):
             return
 
         # The Paginated View Class
-        class PaginatorView(disnake.ui.View):
+        class PaginatorView(LoggedView):
             def __init__(self, inter, items):
                 super().__init__(timeout=60)
                 self.inter = inter
@@ -76,7 +77,7 @@ class RemoveProduct(commands.Cog):
                 selected = select_inter.data["values"][0]
 
                 # Confirmation logic nested inside the selection
-                class ConfirmView(disnake.ui.View):
+                class ConfirmView(LoggedView):
                     def __init__(self):
                         super().__init__(timeout=30)
 

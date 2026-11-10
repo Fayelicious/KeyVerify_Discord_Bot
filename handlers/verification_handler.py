@@ -1,4 +1,5 @@
 import disnake
+from utils.error_handling import LoggedView
 from disnake.ext.commands import CooldownMapping, BucketType
 from handlers.verify_license_modal import VerifyLicenseModal
 from utils.database import fetch_product_secret, get_database_pool, get_verified_license
@@ -29,7 +30,7 @@ def create_verification_view():
 verify_cooldown = CooldownMapping.from_cooldown(1, 20, BucketType.user)
 
 
-class ProductPaginationView(disnake.ui.View):
+class ProductPaginationView(LoggedView):
     # Holds product names only — the secret is decrypted on demand when a
     # product is actually selected (see handle_product_dropdown).
     def __init__(self, product_names: list):
@@ -78,7 +79,7 @@ class ProductPaginationView(disnake.ui.View):
         await interaction.response.edit_message(view=self)
 
 
-class VerificationButton(disnake.ui.View):
+class VerificationButton(LoggedView):
     def __init__(self):
         super().__init__(timeout=None)
         button = disnake.ui.Button(label="Verify", style=disnake.ButtonStyle.primary, custom_id="verify_button")

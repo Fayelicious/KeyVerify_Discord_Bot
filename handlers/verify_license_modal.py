@@ -1,6 +1,7 @@
 import asyncio
 import uuid
 import disnake
+from utils.error_handling import LoggedModal
 import aiohttp
 from utils.database import get_database_pool, save_verified_license
 from utils.validation import validate_license_key
@@ -13,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 # This modal is shown to users when they select a product to verify.
 # It prompts them to enter a license key, validates it via Payhip, and assigns the appropriate role if valid.
-class VerifyLicenseModal(disnake.ui.Modal):
+class VerifyLicenseModal(LoggedModal):
     def __init__(self, product_name, product_secret_key):
         self.product_name = product_name
         self.product_secret_key = product_secret_key
