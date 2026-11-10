@@ -68,6 +68,15 @@ class HelpCommand(commands.Cog):
         )
 
         embed.add_field(
+            name="🎫 Support Tickets",
+            value=(
+                "/set_ticket_channel — Choose where private ticket threads are created\n"
+                "/ticket — Open a support ticket and talk with the developer"
+            ),
+            inline=False
+        )
+
+        embed.add_field(
             name="🛡️ Security & Features",
             value=(
                 "• Secure encrypted storage for license data\n"

@@ -18,6 +18,7 @@ PERMISSIONS = [
     ("set_log_channel",    "Set log channel"),
     ("remove_user",        "Remove users"),
     ("send_feedback",      "Send feedback to the developer"),
+    ("manage_tickets",     "Open & manage support tickets"),
 ]
 
 # Fast key -> label lookup for building confirmation messages.

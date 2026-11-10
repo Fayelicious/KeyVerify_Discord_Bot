@@ -3,6 +3,7 @@ import os
 import logging
 import disnake
 from aiohttp import web
+from handlers.ticket_api import register_ticket_routes
 
 logger = logging.getLogger(__name__)
 # Dedicated key for backend→bot calls; falls back to ADMIN_API_KEY so existing
@@ -115,6 +116,8 @@ def create_bot_api(bot):
     app.router.add_post("/internal/cogs/unload", unload_cog)
     app.router.add_get("/internal/config", get_bot_config)
     app.router.add_post("/internal/config", set_bot_config)
+    # Ticket replies/status changes from the admin panel live in their own module.
+    register_ticket_routes(app, bot, _auth)
     return app
 
 

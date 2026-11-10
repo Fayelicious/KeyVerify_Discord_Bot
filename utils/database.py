@@ -2,6 +2,7 @@ import asyncpg
 import logging
 from utils.encryption import decrypt_data, reencrypt_if_needed
 from utils.errors import DatabaseError, ConfigurationError, EncryptionError
+from utils.ticket_database import create_ticket_tables
 from dotenv import load_dotenv
 import os
 
@@ -102,6 +103,8 @@ async def initialize_database():
             await conn.execute("""
             ALTER TABLE server_log_channels ADD COLUMN IF NOT EXISTS permission_warned BOOLEAN DEFAULT FALSE
             """)
+            # Support-ticket schema lives with the rest of the ticket queries.
+            await create_ticket_tables(conn)
     except asyncpg.PostgresError as e:
         await pool.close()
         raise DatabaseError("Failed to initialize database schema.") from e
