@@ -59,7 +59,7 @@ class AddProductModal(LoggedModal):
         product_session_cache[session_id] = (product_name, product_secret)
 
         # We pass the session_id to the new view
-        view = RoleSelectView(session_id, product_session_cache, interaction.guild)
+        view = RoleSelectView(session_id, product_session_cache, interaction.guild, interaction.author.id)
         
         # This is the fix for the initial TypeError
         await interaction.response.send_message(
@@ -77,17 +77,21 @@ class RoleSelectView(LoggedView):
     It is searchable and does NOT have the 25-item limit.
     """
 
-    def __init__(self, session_id: str, cache: dict, guild: disnake.Guild):
+    def __init__(self, session_id: str, cache: dict, guild: disnake.Guild, opener_id: int):
         super().__init__(timeout=180)
         self.session_id = session_id
         self.cache = cache
         self.guild = guild
+        self.opener_id = opener_id
         self.message: disnake.InteractionMessage = None
 
     async def interaction_check(self, interaction: disnake.MessageInteraction) -> bool:
-        # Only the original user can interact
-        if interaction.author.id != self.guild.owner_id:
-            await interaction.response.send_message("❌ You are not the owner.", ephemeral=True, delete_after=5)
+        # Only the user who ran /add_product can interact. Not "owner only": the command
+        # already passed is_authorized(), which also lets roles granted via /permissions in.
+        if interaction.author.id != self.opener_id:
+            await interaction.response.send_message(
+                "❌ Only the person who ran this command can use this menu.", ephemeral=True, delete_after=5
+            )
             return False
         
         # Stop double-clicks or race conditions
