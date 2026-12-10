@@ -1,7 +1,7 @@
 import disnake
 import config
 import logging
-from utils.database import get_role_ids_with_permission
+from utils.database import get_role_ids_with_any_permission, get_role_ids_with_permission
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +32,21 @@ async def _deny(inter, message):
     )
 
 
+def _has_any_role(member: disnake.Member, role_ids: set) -> bool:
+    # Role IDs are stored as text in the database, hence the str() comparison.
+    return any(str(role.id) in role_ids for role in member.roles)
+
+
+async def has_any_permission(inter: disnake.ApplicationCommandInteraction) -> bool:
+    """
+    True for the server owner and for anyone holding a role that was granted at least
+    one capability. Silent and guild-only: the caller handles DMs and the refusal message.
+    """
+    if inter.author.id == inter.guild.owner_id:
+        return True
+    return _has_any_role(inter.author, await get_role_ids_with_any_permission(inter.guild.id))
+
+
 async def is_authorized(inter: disnake.ApplicationCommandInteraction, permission_key: str) -> bool:
     """
     Gate an admin command behind the per-guild permission system.
@@ -56,7 +71,7 @@ async def is_authorized(inter: disnake.ApplicationCommandInteraction, permission
         return True
 
     granted_role_ids = await get_role_ids_with_permission(str(inter.guild.id), permission_key)
-    if granted_role_ids and any(str(role.id) in granted_role_ids for role in inter.author.roles):
+    if _has_any_role(inter.author, granted_role_ids):
         return True
 
     await _deny(inter, "❌ You don't have permission to use this command.")

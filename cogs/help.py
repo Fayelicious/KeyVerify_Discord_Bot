@@ -1,5 +1,6 @@
 import disnake
 from disnake.ext import commands
+from utils.permissions import has_any_permission
 import config
 
 # Bot invite with every permission the bot uses (see readme "Setup" for the list).
@@ -8,21 +9,21 @@ INVITE_URL = (
     "&permissions=361045773312&integration_type=0&scope=bot+applications.commands"
 )
 
-# Help command providing a full overview of KeyVerify's capabilities (server owner only).
+# Help command providing a full overview of KeyVerify's capabilities (owner or permitted roles).
 class HelpCommand(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
 
+    # No default_member_permissions: it would hide /help from delegated roles.
     @commands.slash_command(
         name="help",
-        description="Displays information about what the KeyVerify bot can do (server owner only).",
-        default_member_permissions=disnake.Permissions(manage_guild=True),
+        description="Displays information about what the KeyVerify bot can do (owner or permitted roles).",
     )
     async def help(self, inter: disnake.ApplicationCommandInteraction):
-        # In a server, restrict to the owner only
-        if inter.guild and inter.author.id != inter.guild.owner_id:
+        # In a server, restrict to the owner and anyone granted a command. DMs are open to all.
+        if inter.guild and not await has_any_permission(inter):
             await inter.response.send_message(
-                "❌ Only the server owner can use this command.",
+                "❌ You don't have permission to use this command.",
                 ephemeral=True,
                 delete_after=config.message_timeout
             )

@@ -57,7 +57,7 @@ class ListProducts(commands.Cog):
                     description="\n".join(current_lines),
                     color=disnake.Color.blurple()
                 )
-                embed.set_footer(text=f"Page {self.page + 1}/{self.max_page + 1} • Only visible to server owner")
+                embed.set_footer(text=f"Page {self.page + 1}/{self.max_page + 1} • Only visible to you")
                 return embed
 
             def update_buttons(self):

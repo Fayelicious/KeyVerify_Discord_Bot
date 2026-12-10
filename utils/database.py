@@ -198,6 +198,19 @@ async def get_role_ids_with_permission(guild_id, permission) -> set:
         raise DatabaseError(f"Failed to fetch roles for permission '{permission}'.") from e
 
 
+async def get_role_ids_with_any_permission(guild_id) -> set:
+    # Role IDs granted at least one capability in this guild, whichever it is.
+    try:
+        async with (await get_database_pool()).acquire() as conn:
+            rows = await conn.fetch(
+                "SELECT DISTINCT role_id FROM guild_role_permissions WHERE guild_id = $1",
+                str(guild_id)
+            )
+        return {row["role_id"] for row in rows}
+    except asyncpg.PostgresError as e:
+        raise DatabaseError(f"Failed to fetch permitted roles for guild {guild_id}.") from e
+
+
 async def fetch_product_names(guild_id) -> list:
     # Names only — no secrets touched. Decryption happens per-product in
     # fetch_product_secret so one corrupt record can't break the whole guild.
